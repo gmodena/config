@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+        "-//Checkstyle//DTD SuppressionFilter Configuration 1.0//EN"
+        "https://checkstyle.org/dtds/suppressions_1_0.dtd">
+
+<suppressions>
+    <!-- Tests don't need anywhere near that Javadoc that production code does. -->
+    <suppress checks="MethodName" files="Test.*\.java" />
+    <suppress checks="MethodName" files=".*Test\.java" />
+    <suppress checks="MethodName" files=".*Tests\.java" />
+    <suppress checks="MethodName" files=".*TestCase\.java" />
+    <suppress checks="MethodName" files="IT.*\.java" />
+    <suppress checks="MethodName" files=".*IT\.java" />
+    <suppress checks="MethodName" files=".*ITCase\.java" />
+
+    <suppress checks="ConstantName" files="Test.*\.java" />
+    <suppress checks="ConstantName" files=".*Test\.java" />
+    <suppress checks="ConstantName" files=".*Tests\.java" />
+    <suppress checks="ConstantName" files=".*TestCase\.java" />
+    <suppress checks="ConstantName" files="IT.*\.java" />
+    <suppress checks="ConstantName" files=".*IT\.java" />
+    <suppress checks="ConstantName" files=".*ITCase\.java" />
+</suppressions>
