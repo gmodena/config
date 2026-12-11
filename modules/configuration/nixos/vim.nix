@@ -4,6 +4,11 @@
   pkgs,
   ...
 }: {
+  imports = [
+    # Java: jdtls plus the WMF checkstyle/spotless conventions.
+    ./java-wmf
+  ];
+
   programs.neovim.enable = true;
   programs.nvf = {
     enable = true;
@@ -46,6 +51,7 @@
         html.enable = true;
         json.enable = true;
         sql.enable = true;
+        # jdtls; style enforcement is configured in ./java-wmf
         java.enable = true;
         typescript.enable = true;
         go.enable = true;
@@ -105,11 +111,15 @@
 
       vim.snippets.luasnip.enable = true;
 
-      # surround: quickly add/change/delete surrounding chars
-      #   ysiw"  - surround inner word with "
-      #   cs"'   - change surrounding " to '
-      #   ds"    - delete surrounding "
-      #   S" (visual mode) - surround selection with "
+      # surround: quickly add/change/delete surrounding chars.
+      # Note nvf defaults to its vendored keybinds (vim.vendoredKeymaps.enable),
+      # which avoid clashing with nvim-leap, so these are gz-prefixed rather
+      # than upstream's ys/cs/ds/S:
+      #   gziw"  - surround inner word with "
+      #   gZ"    - surround the whole line with "
+      #   gzr"'  - change surrounding " to '
+      #   gzd"   - delete surrounding "
+      #   gz" (visual mode) - surround selection with "
       vim.utility.surround.enable = true;
 
       vim.autopairs.nvim-autopairs.enable = true;
